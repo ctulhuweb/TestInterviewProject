@@ -53,6 +53,9 @@ bundle exec rspec spec/system/tasks_spec.rb
 
 # Простые системные тесты (без JavaScript)
 bundle exec rspec spec/system/tasks_spec_simple.rb
+
+# Системные тесты для Codespaces (без JavaScript)
+bundle exec rspec spec/system/tasks_spec_codespaces.rb
 ```
 
 ### Полезные опции
@@ -99,9 +102,10 @@ bundle exec rspec --fail-fast
 - Валидация форм
 - Навигация между страницами
 
-**Два типа системных тестов:**
+**Три типа системных тестов:**
 - `spec/system/tasks_spec.rb` - с JavaScript (Selenium)
 - `spec/system/tasks_spec_simple.rb` - без JavaScript (Rack Test)
+- `spec/system/tasks_spec_codespaces.rb` - для Codespaces (Rack Test)
 
 ### ✅ Маршруты
 - Все REST маршруты
@@ -136,6 +140,18 @@ brew install chromedriver
 # driven_by(:selenium_chrome_headless)
 # на:
 # driven_by(:rack_test)
+```
+
+### Ошибка в Codespaces
+Если в Codespaces возникает ошибка:
+```
+Selenium::WebDriver::Error::SessionNotCreatedError:
+  session not created: probably user data directory is already in use
+```
+
+Используйте специальные тесты для Codespaces:
+```bash
+bundle exec rspec spec/system/tasks_spec_codespaces.rb
 ```
 
 ## Отладка тестов

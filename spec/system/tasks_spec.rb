@@ -4,7 +4,9 @@ RSpec.describe "Tasks", type: :system do
   let(:task) { create(:task) }
 
   before do
-    driven_by(:selenium_chrome_headless)
+    driven_by(:selenium_chrome_headless, options: {
+      args: %w[--no-sandbox --disable-dev-shm-usage --disable-gpu --remote-debugging-port=9222]
+    })
   end
 
   describe "Task management" do
